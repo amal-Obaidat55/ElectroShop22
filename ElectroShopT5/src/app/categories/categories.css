@@ -1,0 +1,30 @@
+h1 {
+    text-align: center;
+    margin: 30px;
+}
+
+.categories-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 30px;
+}
+
+.category-card {
+    width: 250px;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px #00000015;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+p {
+    text-align: center;
+}

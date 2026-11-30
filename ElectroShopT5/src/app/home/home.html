@@ -1,0 +1,21 @@
+<h1>ElectroShop</h1>
+<br>
+<h2>Welcome to our store</h2>
+<p>ElectroShop is an online electronics store that allows users to browse products, explore product details,<br> and add
+    their favorite items to a shopping cart through a simple and user-friendly interface.</p>
+    <br>
+    <br>
+<div class="container">
+    @for(offer of offers; track $index){
+    <div class="card">
+        <img [src]="offer.img" width="200px" height="200px">
+        <br>
+
+        <h3>{{offer.name}}</h3>
+        <h4>{{offer.price}} JD - <span class="discount">{{offer.discount}}%</span></h4>
+        <button>Details</button>
+    </div>
+
+
+    }
+</div>

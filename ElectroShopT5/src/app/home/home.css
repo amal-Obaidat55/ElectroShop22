@@ -1,0 +1,12 @@
+.container{
+    display: flex;
+    
+}
+.card{
+    flex: 1 !important;
+    padding: 20px ;
+    text-align: center;
+}
+.discount{
+    color: red;
+}

@@ -1,0 +1,20 @@
+.container{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:10px;
+   
+    
+}
+.card{
+    flex: 1 !important;
+    border : 5px solid rgb(59, 59, 255);
+    border-radius: 20px;
+text-align: center;
+}
+.card img{
+    margin-left: 15%;
+}
+
+.red{
+    color: red;
+}

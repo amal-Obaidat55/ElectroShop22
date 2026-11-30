@@ -1,0 +1,21 @@
+<h2>Our Products</h2>
+<a routerLink="/home" class="btn btn-primary">Back</a>
+<div class="container">
+    @for(product of products; track $index)
+    {
+        <div class="card">
+            <img [src] = "product.imgUrl" width="200px" height="200px">
+            <h4>{{product.name}}</h4>
+            <p>{{product.category}}</p>
+            @if(product.discount > 0)
+            {
+            <h6>{{product.price}} JD --> <span class="red">{{product.discount}}%</span></h6>
+            }
+            @else{
+            <h6>{{product.price}} JD </h6>
+
+            }
+            <button (click) = "goToDetails(product.id)" class="btn btn-primary">Details</button>
+        </div>
+    }
+</div>
