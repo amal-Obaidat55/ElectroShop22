@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Product2 } from '../services/product';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -8,9 +10,30 @@ import { Component } from '@angular/core';
 })
 export class Home {
 
-  offers = [
-    {id : 1 , name : "Laptop" , price : 250 , img : '/images/laptop.jpeg', discount : 50},
-    {id : 2 , name : "iPad" , price : 350 , img : '/images/laptop.jpeg' , discount : 25},
-    {id : 3 , name : "Headphones" , price : 25, img : '/images/laptop.jpeg' , discount : 30}
-  ]
+  constructor(private route : Router){}
+  products2 = inject(Product2);
+  offers = this.products2.getProducts();
+
+  totalProducts: number = 0;
+  availableProducts: number = 0;
+
+  ngOnInit(){
+    this.offers = this.offers.filter(p=>p.discount >= 10)
+
+    this.products2.getProductCount()
+        .subscribe(data => {
+            this.totalProducts = data;
+        });
+
+    this.products2.getAvailableProductCount()
+        .subscribe(data => {
+            this.availableProducts = data;
+        });
+  }
+
+  goToDetails(id : number){
+    this.route.navigate(['/products',id])
+  }
+
+
 }

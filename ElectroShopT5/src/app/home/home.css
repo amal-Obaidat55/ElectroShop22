@@ -10,3 +10,20 @@
 .discount{
     color: red;
 }
+.overview {
+    background: #172554;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 20px;
+}
+
+.overview h2 {
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.overview p {
+    font-size: 20px;
+}

@@ -5,15 +5,25 @@
     their favorite items to a shopping cart through a simple and user-friendly interface.</p>
     <br>
     <br>
+<div class="overview">
+
+    <h2>ELECTROSHOP OVERVIEW</h2>
+
+    <p>
+        {{totalProducts}} Total Products |
+        {{availableProducts}} Available Products
+    </p>
+
+</div>
 <div class="container">
     @for(offer of offers; track $index){
     <div class="card">
-        <img [src]="offer.img" width="200px" height="200px">
+        <img [src]="offer.imgUrl" width="200px" height="200px">
         <br>
 
         <h3>{{offer.name}}</h3>
         <h4>{{offer.price}} JD - <span class="discount">{{offer.discount}}%</span></h4>
-        <button>Details</button>
+        <button (click)="goToDetails(offer.id)">Details</button>
     </div>
 
 

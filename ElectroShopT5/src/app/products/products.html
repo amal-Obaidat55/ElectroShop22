@@ -1,5 +1,9 @@
 <h2>Our Products</h2>
-<a routerLink="/home" class="btn btn-primary">Back</a>
+<div>
+    <a routerLink="/home" class="btn btn-primary">Back</a>
+    <a routerLink="/add" class="btn btn-primary">Add</a>
+</div>
+
 <div class="container">
     @for(product of products; track $index)
     {
@@ -15,7 +19,12 @@
             <h6>{{product.price}} JD </h6>
 
             }
-            <button (click) = "goToDetails(product.id)" class="btn btn-primary">Details</button>
+            <div>
+                <button (click) = "goToDetails(product.id)" class="btn btn-primary">Details</button>
+                <button (click) = "delete(product.id)" class="btn btn-primary">Delete</button>
+                <button (click) = "updateProduct(product)" class="btn btn-primary">Update</button>
+            </div>
+            
         </div>
     }
 </div>

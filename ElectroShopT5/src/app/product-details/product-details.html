@@ -1,4 +1,6 @@
 <a routerLink="/products" class="btn btn-primary">Back</a><br>
 <img [src]="selectedProduct?.imgUrl" width="200px" height="200px">
-<h2>{{ selectedProduct?.name }}</h2>
-<p>{{ selectedProduct?.price }} JOD</p>
+<h2>Name : {{ selectedProduct?.name }}</h2>
+<p>Price : {{ selectedProduct?.price }} JD - {{ selectedProduct?.discount}}%</p>
+<p>Category : {{ selectedProduct?.category }}</p>
+<p>{{ selectedProduct?.descpirtion }}</p>
