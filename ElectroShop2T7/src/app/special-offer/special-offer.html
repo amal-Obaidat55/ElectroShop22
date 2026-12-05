@@ -1,0 +1,43 @@
+<h1>Special Offers</h1>
+
+<p>Discover our best deals and exclusive discounts.</p>
+
+@if(products.length > 0)
+{
+    <div class="products">
+
+        @for(product of products | slice:0:6; track product.id)
+        {
+            <div class="product-card">
+
+                <img [src]="product.image">
+
+                <span class="discount">
+                    {{product.discount | percent}} OFF
+                </span>
+
+                <h3>{{product.name | titlecase}}</h3>
+
+                <p>{{product.description}}</p>
+
+                <p>{{product.category | titlecase}}</p>
+
+                <p class="original-price">
+                    Original Price:
+                    {{product.price | currency:'JOD':'code':'1.2-2'}}
+                </p>
+
+                <h3 class="final-price">
+                    Final Price:
+                    {{getFinalPrice(product) | currency:'JOD':'code':'1.2-2'}}
+                </h3>
+
+            </div>
+        }
+
+    </div>
+}
+@else
+{
+    <p class="empty">No special offers available.</p>
+}

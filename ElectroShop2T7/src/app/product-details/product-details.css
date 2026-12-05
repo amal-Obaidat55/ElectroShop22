@@ -1,0 +1,48 @@
+.product-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    margin: 30px;
+    background-color: white;
+}
+
+.product-details img {
+    width: 300px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.information {
+    flex: 1;
+}
+
+.final-price {
+    background-color: #e8f5e9;
+    color: #16803c;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.available {
+    color: green;
+    font-weight: bold;
+}
+
+.notAvailable {
+    color: red;
+    font-weight: bold;
+}
+
+button {
+    background-color: #222;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 20px;
+}

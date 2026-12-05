@@ -1,0 +1,102 @@
+<h1>Explore Categories</h1>
+
+<div class="categories">
+
+    @for(category of categories; track category)
+    {
+        <div class="category-card"
+            (click)="selectCategory(category)"
+            [ngClass]="{
+                'selected': selectedCategory === category
+            }">
+
+            <h3>{{category | titlecase}}</h3>
+
+            <p>{{getCount(category)}} Products</p>
+
+        </div>
+    }
+
+</div>
+
+@if(selectedCategory)
+{
+    <h2>{{selectedCategory | titlecase}}</h2>
+
+    @switch(selectedCategory)
+    {
+        @case('Electronics')
+        {
+            <p>Explore our latest electronic devices.</p>
+        }
+
+        @case('Gaming')
+        {
+            <p>Discover gaming products.</p>
+        }
+
+        @case('Accessories')
+        {
+            <p>Find accessories for your devices.</p>
+        }
+
+        @case('Home Appliances')
+        {
+            <p>Explore home appliances.</p>
+        }
+
+        @case('Laptops')
+        {
+            <p>Explore our latest laptops.</p>
+        }
+
+        @case('Smartphones')
+        {
+            <p>Discover our latest smartphones.</p>
+        }
+
+        @default
+        {
+            <p>Explore our products.</p>
+        }
+    }
+
+    @if(selectedProducts.length > 0)
+    {
+        <div class="products">
+
+            @for(product of selectedProducts; track product.id)
+            {
+                <div class="product-card">
+
+                    <img [src]="product.image">
+
+                    <h3>{{product.name | titlecase}}</h3>
+
+                    <p>{{product.description}}</p>
+
+                    <p>{{product.price | currency:'JOD'}}</p>
+
+                    @if(product.isAvailable)
+                    {
+                        <p style="color: green;">Available</p>
+                    }
+                    @else
+                    {
+                        <p style="color: red;">Out Of Stock</p>
+                    }
+
+                </div>
+            }
+
+        </div>
+    }
+    @else
+    {
+        <p>No products available in this category.</p>
+    }
+}
+@else
+{
+    <p>Please select a category.</p>
+}

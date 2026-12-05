@@ -1,0 +1,32 @@
+<div style="display: flex; gap: 30px;">
+    @for(product of products ; track $index)
+    {
+
+        
+    <div style="border: 5px solid black; padding: 20px; border-radius: 12px;"
+    [ngClass]="product.isAvailable? 'available' : 'notAvailable' ">
+        <img [src]="product.image">
+        <h3>{{product.name | uppercase }}</h3>
+        <p>Description : {{product.description | slice : 0}}</p>
+        <p>Category : {{product.category | titlecase}}</p>
+        @if(product.discount > 0)
+        {
+            <h3 [ngStyle]="{'background-color': 'rgb(255, 212, 212)','border-radius' : '10px' , 'opacity' : product.discount}">{{product.price | currency :"JOD"}} &nbsp;&nbsp; <span style="color: red;">{{product.discount |
+                percent}}</span> </h3>
+        }
+        @else{
+            <h3>{{product.price | currency :"JOD"}} &nbsp;&nbsp; </h3>
+        }
+        @if(product.isAvailable)
+        {
+        <button [disabled]="!product.isAvailable" (click)="goToDetails(product.id)">Details</button>
+        }
+        @else{
+        <p style="color: red;">Out Of Stock</p>
+        <button [disabled]="!product.isAvailable" (click)="goToDetails(product.id)">Details</button>
+        }
+    </div>
+
+
+    }
+</div>

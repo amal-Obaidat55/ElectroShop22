@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Product } from '../models/product';
-import { Observable , of  } from 'rxjs';
+import { Observable, of } from 'rxjs';
 @Injectable({
     providedIn: 'root'
 })
@@ -38,17 +38,16 @@ export class Product2 {
             product => product.id !== id
         );
     }
-    getProductObservable() : Observable<Product[]>
-    {
+    getProductObservable(): Observable<Product[]> {
         return of(this.products)
     }
     getProductCount(): Observable<number> {
-    return of(this.products.length);
-}
-  getAvailableProductCount(): Observable<number> {
-    return of(
-        this.products.filter(p => p.isAvailable).length
-    );
-}
+        return of(this.products.length);
+    }
+    getAvailableProductCount(): Observable<number> {
+        return of(
+            this.products.filter(p => p.isAvailable).length
+        );
+    }
 
 }

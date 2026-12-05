@@ -1,0 +1,32 @@
+<h1>Welcome to Electro Shop</h1>
+<p>{{description | titlecase}}</p>
+<br>
+
+<div style="display: flex; gap: 30px;">
+    <div style="border: 3px solid black; padding: 5px; border-radius: 10px;">
+        <h1>Total Product</h1>
+        <h2>{{total}}</h2>
+    </div>
+    <div style="border: 3px solid black; padding: 5px; border-radius: 10px;">
+        <h1>Available Product</h1>
+        <h2>{{available}}</h2>
+    </div>
+    <div style="border: 3px solid black; padding: 5px; border-radius: 10px;">
+        <h1>Discounted Product</h1>
+        <h2>{{discount}}</h2>
+    </div>
+</div>
+<br><br>
+<div style="display: flex; gap: 30px;">
+    @for(product of products | slice:0:4 ; track $index)
+    {
+        <div>
+            <img [src]="product.image">
+            <h3>{{product.name}}</h3>
+            <p>Description : {{product.description}}</p>
+            <p>{{product.price | currency :"JOD"}} &nbsp;&nbsp;  <span style="color: red;">{{product.discount | percent}}</span> </p>
+            <button (click) = "goToDetails(product.id)">Details</button>
+        </div>
+    }
+</div>
+
