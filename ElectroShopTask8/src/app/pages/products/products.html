@@ -1,0 +1,36 @@
+<h1>Electronics Products</h1>
+
+
+<div class="products">
+
+
+@for (product of products(); track product.id) {
+
+    <div class="card">
+
+        <img [src]="product.thumbnail" width="150">
+
+        <h3>{{product.title}}</h3>
+
+        <p>{{product.price | currency}}</p>
+
+        <p>{{product.category}}</p>
+
+        <p>{{product.brand}}</p>
+
+        <p>{{product.rating}}</p>
+
+        <p>{{product.discountPercentage}}%</p>
+
+        <button [routerLink]="['/products', product.id]">
+            Details
+        </button>
+
+        <button (click)="cartService.addToCart(product)">
+            Add To Cart
+        </button>
+
+    </div>
+}
+
+</div>

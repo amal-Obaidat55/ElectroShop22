@@ -1,0 +1,40 @@
+<h1>Product Details</h1>
+
+@if (product(); as product)  {
+
+    <img [src]="product.thumbnail" width="250">
+
+    <h2>{{product.title}}</h2>
+
+    <p>Description: {{product.description}}</p>
+
+    <p>Price: {{product.price | currency}}</p>
+
+    <p>Brand: {{product.brand}}</p>
+
+    <p>Category: {{product.category}}</p>
+
+    <p>Rating: {{product.rating}}</p>
+
+    <p>Stock: {{product.stock}}</p>
+
+    @if (product.discountPercentage > 0) {
+
+        <p>Discount: {{product.discountPercentage}}%</p>
+
+        <p>
+            New Price:
+            {{productService.discountedPrice(product) | currency}}
+        </p>
+
+    }
+
+    <button (click)="cartService.addToCart(product)">
+        Add To Cart
+    </button>
+
+    <button routerLink="/products">
+        Back To Products
+    </button>
+
+}

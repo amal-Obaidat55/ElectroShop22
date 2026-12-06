@@ -1,0 +1,74 @@
+<h1>Shopping Cart</h1>
+
+@if (cartService.cart.length === 0) {
+
+    <p>Your cart is empty</p>
+
+} @else {
+
+    <table border="1">
+
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+        </tr>
+
+        @for (item of cartService.cart; track item.product.id) {
+
+            <tr>
+
+                <td>{{item.product.title}}</td>
+
+                <td>
+                    {{cartService.getPrice(item.product) | currency}}
+                </td>
+
+                <td>
+
+                    <button
+                        (click)="item.quantity = item.quantity - 1"
+                        [disabled]="item.quantity <= 1">
+                        -
+                    </button>
+
+                    {{item.quantity}}
+
+                    <button
+                        (click)="item.quantity = item.quantity + 1"
+                        [disabled]="item.quantity >= item.product.stock">
+                        +
+                    </button>
+
+                </td>
+
+                <td>
+                    {{cartService.getSubtotal(item) | currency}}
+                </td>
+
+                <td>
+
+                    <button
+                        (click)="cartService.removeProduct(item.product.id)">
+                        Remove
+                    </button>
+
+                </td>
+
+            </tr>
+
+        }
+
+    </table>
+
+    <h2>
+        Grand Total: {{cartService.getTotal() | currency}}
+    </h2>
+
+    <button routerLink="/checkout">
+        Checkout
+    </button>
+
+}
