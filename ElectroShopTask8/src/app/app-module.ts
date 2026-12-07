@@ -13,6 +13,7 @@ import { Offers } from './pages/offers/offers';
 import { ShoppingCart } from './pages/shopping-cart/shopping-cart';
 import { Checkout } from './pages/checkout/checkout';
 import { OrderConfirmation } from './pages/order-confirmation/order-confirmation';
+import { ProductManagement } from './pages/product-management/product-management';
 
 @NgModule({
   declarations: [
@@ -23,16 +24,11 @@ import { OrderConfirmation } from './pages/order-confirmation/order-confirmation
     Offers,
     ShoppingCart,
     Checkout,
-    OrderConfirmation
+    OrderConfirmation,
+    ProductManagement,
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    FormsModule
-  ],
-  providers: [
-    provideHttpClient()
-  ],
-  bootstrap: [App]
+  imports: [BrowserModule, AppRoutingModule, FormsModule],
+  providers: [provideHttpClient()],
+  bootstrap: [App],
 })
-export class AppModule { }
+export class AppModule {}

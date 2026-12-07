@@ -8,7 +8,8 @@ import { Offers } from './pages/offers/offers';
 import { ShoppingCart } from './pages/shopping-cart/shopping-cart';
 import { Checkout } from './pages/checkout/checkout';
 import { OrderConfirmation } from './pages/order-confirmation/order-confirmation';
-
+import { ProductManagement } from
+  './pages/product-management/product-management';
 const routes: Routes = [
 
   { path: '', component: Products },
@@ -29,6 +30,7 @@ const routes: Routes = [
     path: 'order-confirmation',
     component: OrderConfirmation
   },
+  { path: 'management', component: ProductManagement },
 
   { path: '**', redirectTo: 'products' }
 

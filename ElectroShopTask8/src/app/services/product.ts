@@ -38,4 +38,16 @@ export class ProductService {
     return product.price -
       (product.price * product.discountPercentage / 100);
   }
+
+  updateProduct(id: number, product: Product) {
+  return this.http.put<Product>(
+    this.url + '/' + id, product
+  );
+}
+
+deleteProduct(id: number) {
+  return this.http.delete(
+    this.url + '/' + id
+  );
+}
 }
